@@ -1,4 +1,4 @@
-# v39 — Automation och integration
+# v39 - Automation och integration
 
 **Daniel Assarélius** · MOV25 · Microsoft Azure · Novatrix AB
 
@@ -35,7 +35,7 @@ Kedjan är densamma i båda miljöerna: formuläret skriver en rad, raden avfyra
 
 | Del | Var | Vad |
 | --- | --- | --- |
-| Formuläret | `vm-novatrix-web`, publik | Samma sida som v34–v38, med bilagan från v37 och v38 (valfri, högst 10 MB). `POST /arenden` går till [`app/form.py`](app/form.py), som laddar upp bilagan till registrets lagring, skriver ärendet som en rad i registret med bilagan på raden, och svarar med ärendenumret. |
+| Formuläret | `vm-novatrix-web`, publik | Samma sida som v34-v38, med bilagan från v37 och v38 (valfri, högst 10 MB). `POST /arenden` går till [`app/form.py`](app/form.py), som laddar upp bilagan till registrets lagring, skriver ärendet som en rad i registret med bilagan på raden, och svarar med ärendenumret. |
 | Registret | `vm-novatrix-ops`; i v39 8080 öppen bara för min adress, i v39-cf ingen port öppen mot internet | NocoDB i Docker, basen `Novatrix`, tabellen `Arenden` med Name, Email, Message, Status (`ny`, `pagaende`, `klar`), Received, HandledBy och Attachment, kundens bilaga. Bas, tabell och webhook skapas av [`ops/on-secrets.sh`](ops/on-secrets.sh) första gången maskinen får sina hemligheter. |
 | Dörren (v39-cf) | Cloudflare | Tunneln ger registret ett värdnamn utan att öppna en port. Cloudflare Access framför värdnamnet kräver inloggning, och identitetsleverantören är en appregistrering i min Entra-tenant som mov skapar. NSG:n på ops släpper in 8080 från webbsubnätet och 22 från min adress, inget annat. |
 | Notisen | `vm-novatrix-ops` | [`ops/notify.py`](ops/notify.py) tar webhooken, skickar mejl genom Azure Communication Services med maskinens managed identity, och postar ett Adaptive Card i Teams genom Workflows-flödet. |

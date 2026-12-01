@@ -1,4 +1,4 @@
-# v34 — Compute och kom igång
+# v34 - Compute och kom igång
 
 **Daniel Assarélius** · MOV25 · Microsoft Azure · Novatrix AB
 

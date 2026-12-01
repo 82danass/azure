@@ -1,4 +1,4 @@
-# v41 — Nordviks hyresgästportal
+# v41 - Nordviks hyresgästportal
 
 **Daniel Assarélius** · MOV25 · Microsoft Azure · Nordvik Fastigheter AB
 
@@ -114,7 +114,7 @@ De tre nivåerna skiljer sig i vad som virtualiseras och därmed i hur mycket so
 
 Nordviks siffror pekar på containern.
 
-- **Lasten följer klockan.** 1 800 inloggningar på vardagar med toppar 07–09 och 17–20 och nästan ingenting 00–06. Portalen håller två repliker på vardagar 06–21 och noll på natten. En maskin hade kostat lika mycket klockan tre på natten som klockan åtta på morgonen, vilket är precis den kapacitet Nordvik inte vill betala för.
+- **Lasten följer klockan.** 1 800 inloggningar på vardagar med toppar 07-09 och 17-20 och nästan ingenting 00-06. Portalen håller två repliker på vardagar 06-21 och noll på natten. En maskin hade kostat lika mycket klockan tre på natten som klockan åtta på morgonen, vilket är precis den kapacitet Nordvik inte vill betala för.
 - **Tåla att en instans faller bort.** Två repliker i en zonredundant miljö hamnar i olika zoner. Med maskiner hade det krävt två VM:ar och en lastbalanserare, dygnet runt.
 - **Upp mot 120 samtidiga.** En HTTP-regel lägger till repliker vid trafik upp till sex och tar bort dem igen.
 - **Portalen är en webbapp med sidor och inloggning.** Den passar som en container. Som funktioner hade varje sida fått sin kallstart och inloggningen sitt eget sessionsproblem.
@@ -246,7 +246,7 @@ flowchart TB
 
 **Portalen** är en liten Flask-app i en container, byggd av GitHub Actions till `ghcr.io`, på `mov25-nordvik.assarelius.org`. Den har fyra vyer: formuläret med rubrik, beskrivning, kategori, fastighet, lägenhet, bild, e-postadress och engångskod; hyresgästens egna anmälningar med status, nådda genom den personliga länken; förvaltarnas tavla med deras egna fastigheter och de otilldelade; ekonomins läsvy. Förvaltaren lägger till fastigheter och tar ansvar för dem i portalen.
 
-**Skalningen** följer Nordviks klocka med två regler i appen. En tidsregel ber om två repliker på vardagar 06–21, svensk tid. En trafikregel lägger till repliker vid samtidiga anrop, upp till sex. När ingen regel ber om något går portalen ner till noll. En anmälan klockan tre på natten kommer ändå fram: trafiken väcker portalen, efter en kallstart på omkring tolv sekunder, uppmätt i [v40](../v40/README.md).
+**Skalningen** följer Nordviks klocka med två regler i appen. En tidsregel ber om två repliker på vardagar 06-21, svensk tid. En trafikregel lägger till repliker vid samtidiga anrop, upp till sex. När ingen regel ber om något går portalen ner till noll. En anmälan klockan tre på natten kommer ändå fram: trafiken väcker portalen, efter en kallstart på omkring tolv sekunder, uppmätt i [v40](../v40/README.md).
 
 **Miljön** är zonredundant. Det bestäms när miljön skapas, kostar inget extra och betyder att två repliker hamnar i olika zoner.
 
@@ -383,13 +383,13 @@ Riktvärdet är 2 500 kronor i månaden. Azures listpriser för Sweden Central:
 | Portalen: två repliker på kontorstid | omkring 100 kr |
 | Ekonomisidan: noll repliker mellan besöken | omkring 0 kr |
 | Miljöns lastbalanserare och två publika adresser | omkring 255 kr |
-| Privata slutpunkter och DNS-zoner | omkring 305–455 kr |
+| Privata slutpunkter och DNS-zoner | omkring 305-455 kr |
 | Funktionen, inom sin fria mängd | omkring 0 kr |
 | Lagring, ZRS, omkring 50 GB | under 20 kr |
 | Mejl, omkring 5 000 i månaden med koder och bekräftelser | omkring 15 kr |
-| **Totalt** | **omkring 700–850 kr**, ungefär en tredjedel av riktvärdet |
+| **Totalt** | **omkring 700-850 kr**, ungefär en tredjedel av riktvärdet |
 
-Det mesta är nätet som håller lagringen borta från internet och portalen nåbar. Med allt på noll repliker kostar miljön omkring 560–710 kronor.
+Det mesta är nätet som håller lagringen borta från internet och portalen nåbar. Med allt på noll repliker kostar miljön omkring 560-710 kronor.
 
 ## Verifiering
 

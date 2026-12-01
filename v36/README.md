@@ -1,4 +1,4 @@
-# v36 — Nätverk och säkerhet
+# v36 - Nätverk och säkerhet
 
 **Daniel Assarélius** · MOV25 · Microsoft Azure · Novatrix AB
 

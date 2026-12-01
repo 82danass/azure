@@ -1,4 +1,4 @@
-# v37 — Storage
+# v37 - Storage
 
 **Daniel Assarélius** · MOV25 · Microsoft Azure · Novatrix AB
 
@@ -12,7 +12,7 @@ Repo: [github.com/82danass/azure](https://github.com/82danass/azure) · Vecka: [
 
 ## Lagringen
 
-Ärendeformuläret från v34–v36 sparar nu det som skickas in. Ett storage account, `stnovatrix82danass01`, med en container `arenden`, där varje ärende blir en JSON-fil och en eventuell bilaga läggs bredvid den under samma id.
+Ärendeformuläret från v34-v36 sparar nu det som skickas in. Ett storage account, `stnovatrix82danass01`, med en container `arenden`, där varje ärende blir en JSON-fil och en eventuell bilaga läggs bredvid den under samma id.
 
 | Val | Värde | Varför |
 | --- | --- | --- |

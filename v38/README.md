@@ -1,4 +1,4 @@
-# v38 — IaC med ARM-templates
+# v38 - IaC med ARM-templates
 
 **Daniel Assarélius** · MOV25 · Microsoft Azure · Novatrix AB
 
@@ -12,7 +12,7 @@ Repo: [github.com/82danass/azure](https://github.com/82danass/azure) · Vecka: [
 
 ## Koden
 
-Miljön från v34–v37 har byggts som kod från första veckan: en profil beskriver den, [mov](https://github.com/Arelius-D/mov) renderar ARM-templates ur profilen och deployar dem stegvis, och det Azure faktiskt fick ligger i repot under [`arm/`](arm/). Den här veckan är veckan då det blir poängen i stället för verktyget.
+Miljön från v34-v37 har byggts som kod från första veckan: en profil beskriver den, [mov](https://github.com/Arelius-D/mov) renderar ARM-templates ur profilen och deployar dem stegvis, och det Azure faktiskt fick ligger i repot under [`arm/`](arm/). Den här veckan är veckan då det blir poängen i stället för verktyget.
 
 Två lager, med olika jobb:
 

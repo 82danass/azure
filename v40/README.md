@@ -1,4 +1,4 @@
-# v40 — Virtualiseringsnivåer
+# v40 - Virtualiseringsnivåer
 
 **Daniel Assarélius** · MOV25 · Microsoft Azure · Novatrix AB
 
@@ -75,7 +75,7 @@ flowchart LR
     style SRV stroke-dasharray: 5 5
 ```
 
-- **VM:** ops-maskinen och formulärets maskin under v34–v39. NocoDB kör i Docker på ops, men för driften är det fortfarande en maskin: operativsystemet, patcharna och omstarterna är mina.
+- **VM:** ops-maskinen och formulärets maskin under v34-v39. NocoDB kör i Docker på ops, men för driften är det fortfarande en maskin: operativsystemet, patcharna och omstarterna är mina.
 - **Container:** formuläret, som Container App.
 - **Serverless:** inte byggd. Ärendemottagningen är skolexemplet: en kort händelse, sällan, utan tillstånd.
 
@@ -83,10 +83,10 @@ flowchart LR
 
 Ärendemottagningen är sidan med formuläret och tjänsten bakom `POST /arenden`. En kund fyller i formuläret, bifogar kanske en fil på upp till 10 MB och tjänsten skriver en rad i registret. Den har inget tillstånd, används sällan och ojämnt och måste nå registret på ops-maskinen över det privata nätet. Priserna nedan är Azures listpriser i Sweden Central i september 2026, räknat på 730 timmar i månaden.
 
-**På en VM (v34–v39).**
+**På en VM (v34-v39).**
 
 - För: allt är mitt att styra. Maskinen svarar direkt eftersom den aldrig sover. Framför tjänsten tog nginx emot en uppladdning i sin helhet innan tjänsten fick den.
-- Emot: maskinen står dygnet runt, oavsett om något ärende kommer. En B2ls_v2 kostar 0,41 kronor i timmen, cirka 300 kronor i månaden. Operativsystemet ska patchas och varje verifiering under v34–v39 väntade in cloud-init och den omstart uppgraderingen bad om. Certifikatet hämtades av ett skript på maskinen från Let's Encrypt. Maskinen tog två av prenumerationens fyra kärnor och den skalar bara genom att jag gör den större eller skapar en till.
+- Emot: maskinen står dygnet runt, oavsett om något ärende kommer. En B2ls_v2 kostar 0,41 kronor i timmen, cirka 300 kronor i månaden. Operativsystemet ska patchas och varje verifiering under v34-v39 väntade in cloud-init och den omstart uppgraderingen bad om. Certifikatet hämtades av ett skript på maskinen från Let's Encrypt. Maskinen tog två av prenumerationens fyra kärnor och den skalar bara genom att jag gör den större eller skapar en till.
 
 **Som container på Container Apps (v40).**
 

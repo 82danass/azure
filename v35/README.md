@@ -1,4 +1,4 @@
-# v35 — IAM och identitet
+# v35 - IAM och identitet
 
 **Daniel Assarélius** · MOV25 · Microsoft Azure · Novatrix AB
 
@@ -16,10 +16,10 @@ Novatrix har fått tre grupper och fyra konton den här veckan: två interna med
 
 | Grupp | Medlem | Roll | Scope | Varför |
 | --- | --- | --- | --- | --- |
-| `grp-novatrix-drift` (SysOp) | `usr-novatrix-drift` — Anna Lindqvist, intern | Virtual Machine Contributor | `rg-novatrix-v35` | 'Drift' kan starta, stoppa, ändra storlek på och bygga om servern. Rollen stannar under Contributor, så drift kan inte ändra nätverket eller dela ut roller. |
-| `grp-novatrix-utveckling` (DevOp) | `usr-novatrix-utveckling` — Erik Holm, intern<br>`usr-novatrix-konsult` — Kim Tran, extern, t.o.m. 2026-12-31 | Reader | `rg-novatrix-v35` | Utvecklarna behöver se miljön för att felsöka applikationen. Ändringar går via pipeline, aldrig för hand, så läsrätt räcker. Konsulten ligger i samma grupp och får därmed inte mer än de anställda. |
-| `grp-novatrix-granskning` | `usr-novatrix-granskning` — Lars Moen, extern, t.o.m. 2026-10-31 | Reader | `rg-novatrix-v35` | En säkerhetsgranskning läser miljön och ändrar ingenting. Läsrätt är allt den får, och kontot har ett slutdatum. |
-| `id-novatrix-app` (managed identity) | — | ingen | — | Appens identitet. Får ingen behörighet i v35. |
+| `grp-novatrix-drift` (SysOp) | `usr-novatrix-drift` - Anna Lindqvist, intern | Virtual Machine Contributor | `rg-novatrix-v35` | 'Drift' kan starta, stoppa, ändra storlek på och bygga om servern. Rollen stannar under Contributor, så drift kan inte ändra nätverket eller dela ut roller. |
+| `grp-novatrix-utveckling` (DevOp) | `usr-novatrix-utveckling` - Erik Holm, intern<br>`usr-novatrix-konsult` - Kim Tran, extern, t.o.m. 2026-12-31 | Reader | `rg-novatrix-v35` | Utvecklarna behöver se miljön för att felsöka applikationen. Ändringar går via pipeline, aldrig för hand, så läsrätt räcker. Konsulten ligger i samma grupp och får därmed inte mer än de anställda. |
+| `grp-novatrix-granskning` | `usr-novatrix-granskning` - Lars Moen, extern, t.o.m. 2026-10-31 | Reader | `rg-novatrix-v35` | En säkerhetsgranskning läser miljön och ändrar ingenting. Läsrätt är allt den får, och kontot har ett slutdatum. |
+| `id-novatrix-app` (managed identity) | - | ingen | - | Appens identitet. Får ingen behörighet i v35. |
 
 Varje konto bär med sig vem det är till för (`for`), om personen är intern eller extern (`origin`) och, för de externa, vilket datum behörigheten ska vara borta (`expires`). Det står i katalogfilen och följer med till `mov directory show`, så frågan "vems är det här kontot och när ska det bort?" har ett svar i repot i stället för i någons minne.
 
@@ -59,7 +59,7 @@ Så här ser tilldelningarna på gruppen ut, läst tillbaka från Azure. Identit
 `mov audit --section resourceGroupRoles`
 
 ```shell
-Who can change the group — rg-novatrix-v35
+Who can change the group - rg-novatrix-v35
 Role                        ┃ Principal           ┃ Type  ┃ Inherited from
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Reader                      │ Novatrix Granskning │ Group │ /subscriptions/…/resourcegroups/rg-novatrix-v35
